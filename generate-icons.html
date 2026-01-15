@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator</title>
+</head>
+<body>
+  <canvas id="canvas16" width="16" height="16"></canvas>
+  <canvas id="canvas48" width="48" height="48"></canvas>
+  <canvas id="canvas128" width="128" height="128"></canvas>
+  
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Background
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(0, 0, size, size);
+      
+      // Draw a simple "L" for LeetCode
+      ctx.fillStyle = '#1a1a1a';
+      ctx.font = `bold ${size * 0.6}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('L', size / 2, size / 2);
+    }
+    
+    function downloadIcon(canvas, filename) {
+      canvas.toBlob(function(blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+    
+    window.onload = function() {
+      const canvas16 = document.getElementById('canvas16');
+      const canvas48 = document.getElementById('canvas48');
+      const canvas128 = document.getElementById('canvas128');
+      
+      drawIcon(canvas16, 16);
+      drawIcon(canvas48, 48);
+      drawIcon(canvas128, 128);
+      
+      // Auto-download after a moment
+      setTimeout(() => {
+        downloadIcon(canvas16, 'icon16.png');
+        setTimeout(() => downloadIcon(canvas48, 'icon48.png'), 500);
+        setTimeout(() => downloadIcon(canvas128, 'icon128.png'), 1000);
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
+

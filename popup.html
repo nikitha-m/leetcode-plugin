@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode Problem Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LeetCode Tracker</h1>
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Today:</span>
+          <span class="stat-value" id="todayCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Required:</span>
+          <span class="stat-value" id="todayRequired">2</span>
+        </div>
+      </div>
+    </header>
+    
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <button id="prevMonth" class="nav-btn">‹</button>
+        <h2 id="monthYear"></h2>
+        <button id="nextMonth" class="nav-btn">›</button>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </div>
+    
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-box green"></div>
+        <span>Goal Met</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box gray"></div>
+        <span>Not Met</span>
+      </div>
+    </div>
+    
+    <div class="info">
+      <p><strong>Weekdays:</strong> 2 problems | <strong>Weekends:</strong> 4 problems</p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
